@@ -1,70 +1,71 @@
-# Panduan Branch `python-core-v1`
+# `python-core-v1` Branch Guide
 
-Branch **python-core-v1** adalah versi refactor modular dari prototype awal (`python-core`) dengan penambahan dokumentasi awal, Command-Line Interface (CLI), dan dukungan Remote Procedure Call (RPC).  
-Branch ini sedang dalam tahap **Development (On-Going)**.
+The **python-core-v1** branch is a modular refactored version of the initial prototype (`python-core`) with the addition of initial documentation, a Command-Line Interface (CLI), and Remote Procedure Call (RPC) support.
+
+This branch is currently in the **Development (Ongoing)** stage.
 
 ---
 
-## Struktur Proyek
+## Project Structure
 
 ```
 Open-wChain/
-├── app/                        # Aplikasi utama & interface
-│   ├── api/                    # API HTTP untuk node blockchain
-│   │   ├── main.py              # Entry point API server
-│   │   └── routes/              # Routing endpoint API (modular)
-│   ├── cli/                    # Command-Line Interface (CLI) tools
-│   │   ├── __init__.py
-│   │   ├── node.py              # CLI untuk mengelola node blockchain
-│   │   ├── wallet_cli.py        # CLI untuk wallet (buat, kirim, lihat saldo, dll)
-│   │   └── __pycache__/         # File bytecode Python
-│   ├── config.py               # Konfigurasi global aplikasi
-│   ├── __pycache__/            # Cache Python untuk `app` package
-│   └── web/                    # (Opsional) Web UI untuk interaksi
+├── app/ # Main application & interface
+│ ├── api/ # HTTP API for blockchain nodes
+│ │ ├── main.py # Entry point API server
+│ │ └── routes/ # Routing endpoint API (modular)
+│ ├── cli/ # Command-Line Interface (CLI) tools
+│ │ ├── __init__.py
+│ │ ├── node.py # CLI for managing blockchain nodes
+│ │ ├── wallet_cli.py # CLI for wallets (create, send, view balance, etc.)
+│ │ └── __pycache__/ # Python bytecode file
+│ ├── config.py # Global application configuration
+│ ├── __pycache__/ # Python cache for the `app` package
+│ └── web/ # (Optional) Web UI for interaction
 │
-├── docs/                       # Dokumentasi proyek
-│   └── INITIAL_DEVELOPMENT.md   # Panduan pengembangan awal (milestone Q1)
+├── docs/ # Project documentation
+│ └── INITIAL_DEVELOPMENT.md # Initial development guide (Q1 milestone)
 │
-├── lib/                        # Library inti (core blockchain)
-│   ├── chain/                   # Modul blockchain
-│   │   ├── blockchain.py         # Implementasi chain & block validation
-│   │   ├── block.py              # Struktur dan logika blok
-│   │   ├── tx_pool.py            # Pool transaksi sementara
-│   │   └── __init__.py
-│   ├── data.bak/                # Data blockchain backup (testing)
-│   │   ├── blocks.json
-│   │   ├── peers.json
-│   │   ├── tx_pool.json
-│   │   └── wallets.json
-│   ├── node/                    # Modul node (jaringan & komunikasi)
-│   │   ├── peers.py              # Manajemen peer list
-│   │   ├── server.py             # Server node & sync mechanism
-│   │   └── __init__.py
-│   └── wallet/                  # Modul wallet
-│       ├── wallet.py             # Logika pembuatan & pengelolaan wallet
-│       └── __init__.py
+├── lib/ # Core library (core blockchain)
+│ ├── chain/ # Blockchain module
+│ │ ├── blockchain.py # Chain & block validation implementation
+│ │ ├── block.py # Block structure and logic
+│ │ ├── tx_pool.py # Temporary transaction pool
+│ │ └── __init__.py
+│ ├── data.bak/ # Blockchain data backup (testing)
+│ │ ├── blocks.json
+│ │ ├── peers.json
+│ │ ├── tx_pool.json
+│ │ └── wallets.json
+│ ├── node/ # Node module (network & communication)
+│ │ ├── peers.py # Peer list management
+│ │ ├── server.py # Server node & sync mechanism
+│ │ └── __init__.py
+│ └── wallet/ # Wallet module
+│ ├── wallet.py # Wallet creation & management logic
+│ └── __init__.py
 │
-├── LICENSE                      # Lisensi proyek (WPCL v1.0)
-├── README-en.md                 # Dokumentasi utama (bahasa Inggris)
-├── README.md                    # Dokumentasi utama (bahasa Indonesia)
-├── requirements.txt             # Daftar dependensi Python
-├── scripts/                     # Script tambahan (deployment / utils)
-├── storage/                     # Data aktif blockchain
-│   └── data/
-│       ├── blocks.json           # Data block chain
-│       ├── peers.json            # Daftar peer
-│       ├── tx_pool.json          # Pool transaksi aktif
-│       ├── wallets.json          # Wallet aktif
-│       └── README.md             # Penjelasan format data
-└── tests/                       # Unit test & dummy data
-    └── chain/
-        └── fuckydummy.py         # Dummy test (contoh/debug)
+├── LICENSE # Project license (WPCL v1.0)
+├── README-en.md # Main documentation (English)
+├── README.md # Main documentation (Indonesian)
+├── requirements.txt # List of Python dependencies
+├── scripts/ # Additional scripts (deployment / utils)
+├── storage/ # Active blockchain data
+│ └── data/
+│ ├── blocks.json # Blockchain data
+│ ├── peers.json # Peer list
+│ ├── tx_pool.json # Active transaction pool
+│ ├── wallets.json # Active wallets
+│ └── README.md # Data format explanation
+└── tests/ # Unit test & dummy data
+└── chain/
+└── fuckydummy.py # Dummy test (example/debug)
 
 ```
 
 ---
 
-## Instalasi
+## Installation
 
 ```bash
 git clone -b python-core-v1 --single-branch https://github.com/WarceuProject/Open-wChain.git
@@ -76,61 +77,61 @@ pip install -r requirements.txt
 
 ---
 
-## Catatan Teknis
+## Technical Notes
 
-* Semua kode modular diletakkan di `lib/`
-* CLI terpisah di `app/cli`
-* API terpisah di `app/api`
-* Data JSON berada di `storage/data` untuk memudahkan backup dan testing
-* Struktur baru akan dijadikan standar untuk branch `python-core-v1`
+* All modular code is located in `lib/`
+* Separate CLI in `app/cli`
+* Separate API in `app/api`
+* JSON data is located in `storage/data` for easy backup and testing
+* The new structure will be standardized for the `python-core-v1` branch
 
 ---
 
-## Menjalankan Node Developer & Debugging
+## Running Node Developer & Debugging
 
-### 1. Jalankan Node (Start)
+### 1. Run Node (Start)
 
-Pastikan berada di root proyek (`python-core-v1`) lalu jalankan:
+Make sure you are in the project root (`python-core-v1`) and run:
 
 ```bash
 python3 -m app.cli.node start
 ```
 
-* `start` memulai node developer.
+* `start` starts the developer node.
 
-### 2. Hentikan Node (Stop)
+### 2. Stop Node
 
-Jika modul node mendukung perintah `stop`:
+If the node module supports the `stop` command:
 
 ```bash
 python3 -m app.cli.node stop
 ```
 
-### 3. Pantau Log / Debug
+### 3. Monitor Logs / Debug
 
-Jika node menulis log ke file, misal `debug.log`:
+If node writes logs to a file, for example, `debug.log`:
 
 ```bash
 tail -f storage/data/debug.log
 ```
 
-* `-f` mengikuti log secara real-time. Gunakan `Ctrl+C` untuk berhenti.
+* `-f` follows the log in real-time. Use `Ctrl+C` to stop.
 
-### Tips Tambahan
+### Additional Tips
 
-* Jalankan node di background:
+* Run node in the background:
 
 ```bash
 python3 -m app.cli.node start &
 ```
 
-atau
+or
 
 ```bash
 nohup python3 -m app.cli.node start > storage/data/debug.log 2>&1 &
 ```
 
-* Pastikan semua dependency sudah diinstal:
+* Ensure all dependencies are installed:
 
 ```bash
 pip install -r requirements.txt
@@ -140,7 +141,7 @@ pip install -r requirements.txt
 
 ## Testing Node via cURL (HTTP Methods)
 
-Node OwCN menyediakan beberapa endpoint untuk diuji menggunakan `curl`.
+The OwCN node provides several endpoints for testing using `curl`.
 
 ### 1. Test Node Running
 
@@ -166,66 +167,66 @@ Expected output:
 curl http://localhost:8000/fullchain
 ```
 
-### 3. RPC Endpoint
+### 3. RPC Endpoints
 
 * **Endpoint:** `/rpc`
 * **Method:** POST
 * **Content-Type:** application/json
 
-#### a. Dapatkan jumlah blok
+#### a. Get the number of blocks
 
 ```bash
-curl -X POST http://localhost:8000/rpc \
+curl -X POST http://localhost:8000/rpc\
 -H "Content-Type: application/json" \
 -d '{"method": "wcn_blockNumber", "params": []}'
 ```
 
-#### b. Mine block
+#### b. Mine blocks
 
 ```bash
-curl -X POST http://localhost:8000/rpc \
+curl -X POST http://localhost:8000/rpc\
 -H "Content-Type: application/json" \
 -d '{"method": "wcn_mineBlock", "params": ["miner_address"]}'
 ```
 
-#### c. Cek saldo
+#### c. Check balance
 
 ```bash
-curl -X POST http://localhost:8000/rpc \
+curl -X POST http://localhost:8000/rpc\
 -H "Content-Type: application/json" \
 -d '{"method": "wcn_getBalance", "params": ["wallet_address"]}'
 ```
 
-#### d. Kirim transaksi
+#### d. Send transaction
 
 ```bash
-curl -X POST http://localhost:8000/rpc \
+curl -X POST http://localhost:8000/rpc\
 -H "Content-Type: application/json" \
--d '{
-    "method": "wcn_sendTransaction",
-    "params": [{
-        "from": "sender_address",
-        "publicKey": "sender_public_key",
-        "signature": "signed_data",
-        "data": {"to": "receiver_address", "value": 10}
-    }]
+-d '{ 
+"method": "wcn_sendTransaction", 
+"params": [{ 
+"from": "sender_address", 
+"publicKey": "sender_public_key", 
+"signature": "signed_data", 
+"data": {"to": "receiver_address", "value": 10} 
+}]
 }'
 ```
 
 ### 4. Peer Management
 
-#### a. Tambah peer
+#### a. Add peers
 
 * **Endpoint:** `/add_peer`
 * **Method:** POST
 
 ```bash
-curl -X POST http://localhost:8000/add_peer \
+curl -X POST http://localhost:8000/add_peer\
 -H "Content-Type: application/json" \
 -d '{"url": "http://peer_ip:8000"}'
 ```
 
-#### b. Lihat peer list
+#### b. View peer list
 
 * **Endpoint:** `/peers`
 * **Method:** GET
@@ -236,7 +237,7 @@ curl http://localhost:8000/peers
 
 ### 5. Chain & Sync
 
-#### a. Ambil chain saat ini
+#### a. Take the current chain
 
 * **Endpoint:** `/chain`
 * **Method:** GET
@@ -245,7 +246,7 @@ curl http://localhost:8000/peers
 curl http://localhost:8000/chain
 ```
 
-#### b. Sync block dari peer
+#### b. Sync blocks from peers
 
 * **Endpoint:** `/sync`
 * **Method:** POST
@@ -256,11 +257,11 @@ curl -X POST http://localhost:8000/sync \
 -d '{"index": 5, "hash": "block_hash", "transactions": []}'
 ```
 
-### Catatan
+### Note
 
-* Gunakan `Content-Type: application/json` untuk semua POST request.
-* Endpoint dapat bertambah atau berubah seiring pengembangan node.
-* Gunakan `jq` untuk parsing JSON:
+* Use `Content-Type: application/json` for all POST requests.
+* Endpoints may be added or changed as the node evolves.
+* Use `jq` for JSON parsing:
 
 ```bash
 curl http://localhost:8000/fullchain | jq
@@ -268,22 +269,22 @@ curl http://localhost:8000/fullchain | jq
 
 ---
 
-## Wallet CLI - Penggunaan & Contoh
+## Wallet CLI - Usage & Examples
 
-Jalankan wallet CLI:
+Run the wallet CLI:
 
 ```bash
 python3 -m app.cli.wallet_cli
 ```
 
-Prompt akan muncul:
+The prompt will appear:
 
 ```
 [openwchain-wallet] Type help or ? to list commands.
 [wallet-cli/dev] >
 ```
 
-### 1. Melihat Perintah Tersedia
+### 1. Viewing Available Commands
 
 ```
 help
@@ -293,11 +294,11 @@ Output:
 
 ```
 Documented commands (type help <topic>):
-========================================
-balance  create  exit  help  info  list  mine  refresh  select  send
+=======================================
+balance create exit help info list mine refresh select send
 ```
 
-### 2. Membuat Wallet Baru
+### 2. Creating a New Wallet
 
 ```
 create mywallet
@@ -311,7 +312,7 @@ Alias: mywallet
 Address: WCN123abc...
 ```
 
-### 3. Melihat Daftar Wallet
+### 3. Viewing the Wallet List
 
 ```
 list
@@ -323,7 +324,7 @@ Output:
 * mywallet:WCN123abc...:0.00000000 WCN
 ```
 
-### 4. Memilih Wallet Default
+### 4. Selecting the Default Wallet
 
 ```
 select mywallet
@@ -335,25 +336,25 @@ Output:
 [✓] Selected wallet: mywallet
 ```
 
-### 5. Melihat Informasi Wallet
+### 5. Viewing Wallet Information
 
 ```
 info mywallet
 ```
 
-Output (JSON terformat):
+Output (formatted JSON):
 
 ```json
 {
-  "alias": "mywallet",
-  "address": "WCN123abc...",
-  "publicKey": "pubkey_here",
-  "privateKey": "privkey_here",
-  "balance": "0.00000000 WCN"
+"alias": "mywallet",
+"address": "WCN123abc...",
+"publicKey": "pubkey_here",
+"privateKey": "privkey_here",
+"balance": "0.00000000 WCN"
 }
 ```
 
-### 6. Mengecek Saldo Wallet
+### 6. Check Wallet Balance
 
 ```
 balance WCN123abc...
@@ -365,7 +366,7 @@ Output:
 Balance: 0.00000000 WCN
 ```
 
-### 7. Refresh Semua Saldo Wallet
+### 7. Refresh All Wallet Balances
 
 ```
 refresh
@@ -377,25 +378,25 @@ Output:
 [✓] Wallets updated.
 ```
 
-### 8. Mengirim Transaksi
+### 8. Send Transaction
 
 ```
 send WCN456def... 1.25
 ```
 
-Output jika berhasil:
+Output if successful:
 
 ```
 {'result': 'Transaction added to pool'}
 ```
 
-Jika saldo tidak cukup:
+If the balance is insufficient:
 
 ```
-[!] Insufficient balance. You have 0.50000000 WCN, need 1.25000000 WCN.
+[!] Insufficient balance. You have 0.50000000 WCN, need 1,250,000,000 WCN.
 ```
 
-### 9. Menambang Blok
+### 9. Mining Block
 
 ```
 mine
@@ -407,7 +408,7 @@ Output:
 [⛏️] Mined block: 000abc123def...
 ```
 
-### 10. Keluar dari Wallet CLI
+### 10. Exit Wallet CLI
 
 ```
 exit
@@ -420,6 +421,6 @@ Goodbye!
 ```
 
 -----
-## Catatan
-- Branch ini belum final dan kemungkinan ada perubahan besar pada struktur kode.
-- Disarankan hanya digunakan untuk **development** dan **eksperimen**.
+## Note
+- This branch is not final and may contain major changes to the code structure.
+- It is recommended to use it only for **development** and **experiment**.
