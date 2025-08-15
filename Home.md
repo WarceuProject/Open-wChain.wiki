@@ -3,80 +3,81 @@
 
 ---
 
-## Deskripsi Umum
-**Open wChain Network (OwCN)** adalah evolusi dari proyek awal bernama **wChainGRPC**, sebuah eksperimen ringan untuk memahami dan membangun interaksi antara aplikasi dan jaringan blockchain menggunakan protokol **JSON-RPC**.
+## General Description
+**Open wChain Network (OwCN)** is an evolution of the original project, **wChainGRPC**, a lightweight experiment to understand and build interactions between applications and blockchain networks using the **JSON-RPC** protocol.
 
-Dirancang sejak awal sebagai alat bantu uji coba dan pembelajaran, OwCN bertujuan menjadi jaringan blockchain **terbuka, modular, dan ringan** yang dapat digunakan oleh developer, peneliti, dan komunitas untuk mengeksplorasi fondasi teknologi blockchain **tanpa beban kompleksitas** sistem produksi besar seperti Ethereum atau Bitcoin Core.
+Designed from the outset as a testing and learning tool, OwCN aims to be an **open, modular, and lightweight** blockchain network that developers, researchers, and the community can use to explore the foundations of blockchain technology **without the burden of complexity** of large production systems like Ethereum or Bitcoin Core.
 
 ---
 
-## Roadmap Pengembangan
+## Development Roadmap
 
-### Q1: Experimental (DEV) — On Going
-- **Implementasi fitur dasar blockchain** *(checkpoint)*
-- Pengujian dan validasi protokol JSON-RPC  
-- Penyempurnaan arsitektur modular  
-- Dokumentasi dan contoh penggunaan  
-- Pengembangan komunitas dan kontribusi terbuka  
-- Penyebaran dan pengujian di lingkungan tesnet internal  
-- Evaluasi risiko keamanan dan perbaikan berdasarkan umpan balik  
-- Pengembangan integrasi berbagai bahasa pemrograman  
-- Penyusunan laporan akhir dan rencana pengembangan selanjutnya  
+### Q1: Experimental (DEV) — Ongoing
+- **Implementation of basic blockchain features** *(checkpoint)*
+- Testing and validation of the JSON-RPC protocol
+- Modular architecture refinement
+- Documentation and use cases
+- Community development and open contributions
+- Deployment and testing in an internal testnet environment
+- Security risk assessment and improvements based on feedback
+- Development of multi-language integration
+- Preparation of a final report and future development plan
 
 ### Q2: Beta (TESTNET) — Coming Soon
-- Peluncuran tesnet publik  
-- Mekanisme konsensus awal  
-- Peningkatan kinerja sinkronisasi node  
-- Simulasi serangan dan pengujian ketahanan jaringan  
-- Integrasi API untuk ekosistem aplikasi pihak ketiga  
-- Dokumentasi lanjutan dan panduan kontribusi  
+- Public testnet launch
+- Initial consensus mechanism
+- Node synchronization performance improvements
+- Attack simulations and network resilience testing
+- API integration for the third-party application ecosystem
+- Advanced documentation and contribution guidelines
 
-### Q3: Mainnet (Eksperimental) — Coming Soon
-- Peluncuran mainnet eksperimental  
-- Optimalisasi konsensus dan stabilitas jaringan  
-- Implementasi fitur keamanan tingkat lanjut  
-- Monitoring dan evaluasi performa jaringan  
-- Penyusunan rencana pengembangan jangka panjang  
-
----
-
-## Komunitas & Kontribusi
-OwCN adalah proyek **open source** yang mendorong kontribusi dari developer dan peneliti di seluruh dunia.  
-Model pengembangan berbasis kolaborasi terbuka, di mana setiap orang dapat:
-- Mengusulkan fitur baru
-- Melaporkan bug
-- Mengirimkan pull request  
-- Berpartisipasi dalam diskusi arsitektur
+### Q3: Mainnet (Experimental) — Coming Soon
+- Experimental mainnet launch
+- Optimization of consensus and network stability
+- Implementation of advanced security features
+- Performance monitoring and evaluation Network
+- Developing a long-term development plan
 
 ---
 
-## Lisensi
-Proyek ini dirilis di bawah **Warceu Project Community License (WPCL) v1.0**.  
+## Community & Contributions
+OwCN is an open source project that encourages contributions from developers and researchers worldwide.
+The development model is based on open collaboration, where anyone can:
+- Propose new features
+- Report bugs
+- Submit pull requests
+- Participate in architectural discussions
+
+---
+
+## License
+This project is released under the Warceu Project Community License (WPCL) v1.0.
 
 Copyright (c) All contributors
 
 Permission is granted, free of charge, to use, copy, and modify this software, provided that:
 
-1. **Non-Commercial Use Only**  
-   This project may not be used for personal profit, resale, or commercial services without collective consent of the Warceu community.
+1. Non-Commercial Use Only
 
-2. **Attribution**  
-   You must give credit to the community and contributors of Warceu Project in any public or derived use.
+This project may not be used for personal profit, resale, or commercial services without the collective consent of the Warceu community.
 
-3. **No Individual Ownership**  
-   All contributions are collective. No single contributor may claim ownership of any part.
+2. Attribution
+You must give credit to the community and contributors of the Warceu Project in any public or derived use.
 
-4. **Community Governance**  
-   All major changes or redistribution must be discussed and approved collectively by the Warceu Project community.
+3. **No Individual Ownership** 
+All contributions are collective. No single contributor may claim ownership of any part.
 
-5. **Preserve this License**  
-   All copies or derivatives must include this license.
+4. **Community Governance** 
+All major changes or redistributions must be discussed and approved collectively by the Warceu Project community.
+
+5. **Preserve this License** 
+All copies or derivatives must include this license.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 
-See also: `KESPAKATAN_KOMUNITAS.md`
+See also: `KOMUNITAS_KOMUNITAS.md`
 
 ---
 Docs : [Documentation](https://github.com/WarceuProject/Open-wChain/wiki/Docs)
 
-_"Eksperimen adalah akar dari inovasi. OwCN adalah laboratorium terbuka bagi ide-ide blockchain."_
+_"Experimentation is the root of innovation. OwCN is an open laboratory for blockchain ideas."_
